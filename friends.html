@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MySocial - Friends</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .friend-card img {
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">MySocial</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+          <li class="nav-item"><a class="nav-link active" href="friends.html">Friends</a></li>
+          <li class="nav-item"><a class="nav-link active" href="messages.html">Messages</a></li>
+
+          <li class="nav-item"><a class="nav-link" href="#">Messages</a></li>
+        </ul>
+
+        
+        <form id="navSearchForm" class="d-flex me-2" onsubmit="return false;">
+          <input id="navSearchInput" class="form-control me-2" type="search" placeholder="Search">
+          <button class="btn btn-outline-light" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  
+  <div class="container mt-4">
+    <div class="row">
+  
+      <div class="col-md-6">
+        <div class="card mb-3">
+          <div class="card-header">Your Friends</div>
+          <div class="card-body" id="friendsList">
+            <div class="d-flex align-items-center mb-3 friend-card">
+              <img src="img/user1.jpg" width="50" height="50" alt="Friend">
+              <span class="me-auto">Ashwini Kame</span>
+              <button class="btn btn-sm btn-outline-danger unfriend-btn">Unfriend</button>
+            </div>
+            <div class="d-flex align-items-center mb-3 friend-card">
+              <img src="img/user1.jpg" width="50" height="50" alt="Friend">
+              <span class="me-auto">Shweta Kakarwar</span>
+              <button class="btn btn-sm btn-outline-danger unfriend-btn">Unfriend</button>
+            </div>
+            <div class="d-flex align-items-center mb-3 friend-card">
+              <img src="img/user1.jpg" width="50" height="50" alt="Friend">
+              <span class="me-auto">Pratiksha Kundalwal</span>
+              <button class="btn btn-sm btn-outline-danger unfriend-btn">Unfriend</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="col-md-6">
+  
+        <div class="card mb-3">
+          <div class="card-header">Friend Requests</div>
+          <div class="card-body" id="friendRequests">
+            <div class="d-flex align-items-center mb-3 friend-card">
+              <img src="img/user1.jpg" width="50" height="50" alt="Friend">
+              <span class="me-auto">Rituja Kundalwal</span>
+              <button class="btn btn-sm btn-success me-2 accept-btn">Accept</button>
+              <button class="btn btn-sm btn-outline-danger decline-btn">Decline</button>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="card mb-3">
+          <div class="card-header">People You May Know</div>
+          <div class="card-body" id="suggestionsList">
+            <div class="d-flex align-items-center mb-3 friend-card">
+              <img src="img/user1.jpg" width="50" height="50" alt="Friend">
+              <span class="me-auto">Ankita Sharma</span>
+              <button class="btn btn-sm btn-primary add-btn">Add Friend</button>
+            </div>
+            <div class="d-flex align-items-center mb-3 friend-card">
+              <img src="img/user1.jpg" width="50" height="50" alt="Friend">
+              <span class="me-auto">Neha Patil</span>
+              <button class="btn btn-sm btn-primary add-btn">Add Friend</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="bg-primary text-white text-center py-3 mt-4">
+    <p>&copy; 2025 MySocial | All Rights Reserved</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  
+  <script>
+    const friendsList = document.getElementById("friendsList");
+    const friendRequests = document.getElementById("friendRequests");
+    const suggestionsList = document.getElementById("suggestionsList");
+
+  
+    document.addEventListener("click", function(e) {
+      if (e.target.classList.contains("accept-btn")) {
+        const card = e.target.closest(".friend-card");
+        const name = card.querySelector("span").textContent;
+        const img = card.querySelector("img").src;
+
+        
+        const newFriend = document.createElement("div");
+        newFriend.className = "d-flex align-items-center mb-3 friend-card";
+        newFriend.innerHTML = `
+          <img src="${img}" width="50" height="50" alt="Friend">
+          <span class="me-auto">${name}</span>
+          <button class="btn btn-sm btn-outline-danger unfriend-btn">Unfriend</button>
+        `;
+        friendsList.appendChild(newFriend);
+
+      
+        card.remove();
+      }
+
+
+      if (e.target.classList.contains("decline-btn")) {
+        e.target.closest(".friend-card").remove();
+      }
+
+    
+      if (e.target.classList.contains("add-btn")) {
+        const card = e.target.closest(".friend-card");
+        const name = card.querySelector("span").textContent;
+        const img = card.querySelector("img").src;
+
+        
+        const newRequest = document.createElement("div");
+        newRequest.className = "d-flex align-items-center mb-3 friend-card";
+        newRequest.innerHTML = `
+          <img src="${img}" width="50" height="50" alt="Friend">
+          <span class="me-auto">${name}</span>
+          <button class="btn btn-sm btn-success me-2 accept-btn">Accept</button>
+          <button class="btn btn-sm btn-outline-danger decline-btn">Decline</button>
+        `;
+        friendRequests.appendChild(newRequest);
+
+      
+        card.remove();
+      }
+
+      
+      if (e.target.classList.contains("unfriend-btn")) {
+        e.target.closest(".friend-card").remove();
+      }
+    });
+  </script>
+</body>
+</html>
